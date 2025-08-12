@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Aprende vocabulario ES→ZH 加油</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ES→ZH 加油">
+  <style>
+    :root{--bg:#0b1220;--panel:#141c2b;--muted:#a9b4c0;--text:#e9eef5;--accent:#7dd3fc;--accent2:#a78bfa}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:linear-gradient(180deg,#0b1220,#0e1726);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;touch-action:manipulation}
+    .wrap{max-width:1000px;margin:20px auto;padding:0 14px}
+    h1{font-size:22px;margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px}
+    @media (min-width: 920px){.grid{grid-template-columns:1.1fr .9fr}}
+    .card{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    .card h2{font-size:17px;margin:0;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .card .content{padding:14px}
+    label{display:block;margin:8px 0 6px;color:#cbd5e1;font-weight:600}
+    input[type="range"]{width:100%}
+    select,input[type="number"],input[type="text"]{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0f172a;color:var(--text)}
+    textarea{width:100%;min-height:220px;border-radius:12px;border:1px solid rgba(255,255,255,.12);padding:12px;background:#0f172a;color:var(--text);font-family:ui-monospace,Menlo,Consolas,monospace}
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,.12);padding:12px 14px;border-radius:14px;background:#111827;color:#fff;cursor:pointer;user-select:none;transition:transform .04s ease, background .2s;min-height:44px;flex:1 1 auto}
+    .btn:hover{background:#0f172a}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0b1220;border:none;font-weight:800}
+    .btn.small{min-height:36px;padding:8px 10px;flex:0 0 auto}
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#0f172a;border:1px solid rgba(255,255,255,.1);font-size:12px;color:#cbd5e1}
+    .progress{height:10px;background:#0e1422;border-radius:999px;margin-top:10px;position:relative;overflow:hidden}
+    .bar{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+    .kbd{padding:2px 6px;border-radius:6px;background:#0f172a;border:1px solid rgba(255,255,255,.1);font-family:ui-monospace,monospace;font-size:12px}
+    .bigBox{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:140px;padding:14px;border-radius:16px;background:#0f172a;border:1px solid rgba(255,255,255,.08)}
+    .bigZh{font-size:clamp(32px,9vw,90px);font-weight:800;letter-spacing:.02em;text-align:center;line-height:1.1;word-break:break-word}
+    .topbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+    #startOverlay{position:fixed;inset:0;background:rgba(5,10,20,.9);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:50}
+    #startOverlay .panel{max-width:520px;margin:0 18px;background:#0f172a;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px}
+    #startOverlay h3{margin:0 0 4px;font-size:18px}
+    #startOverlay p{margin:0 0 12px;color:#cbd5e1}
+    #iosTips{display:none;font-size:12px;color:#a9b4c0;margin-top:6px}
+  </style>
+</head>
+<body>
+  <div id="startOverlay" role="dialog" aria-modal="true">
+    <div class="panel">
+      <h3>Activa audio y voces</h3>
+      <p>Para que funcione la voz y los sonidos en el móvil, toca <b>Empezar</b>.</p>
+      <div class="row" style="margin-top:8px">
+        <button id="startBtn" class="btn primary">🚀 Empezar</button>
+        <button id="installBtnTop" class="btn">⬇️ Instalar</button>
+      </div>
+      <div id="iosTips">En iPhone/iPad: pulsa <b>Compartir</b> → <b>Añadir a pantalla de inicio</b>.</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <h1>Aprende vocabulario <span class="pill">ES → ZH</span> 加油</h1>
+      <button id="installBtn" class="btn small">⬇️ Instalar</button>
+    </div>
+
+    <section class="card" style="margin:10px 0 14px">
+      <div class="content">
+        <div class="bigBox"><div id="bigZh" class="bigZh">—</div></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Lista de estudio</h2>
+        <div class="content">
+          <p class="muted">Una entrada por línea con <span class="kbd">ES	ZH</span>. En móvil puedes pegar desde Notas o cargar un .TXT.</p>
+          <div class="row" style="margin-bottom:8px">
+            <button id="demo" class="btn">Cargar demo (40)</button>
+            <button id="shuffle" class="btn">Barajar</button>
+            <button id="clear" class="btn">Vaciar</button>
+            <input id="fileTxt" type="file" accept=".txt" hidden>
+            <button id="loadTxt" class="btn">Cargar .TXT</button>
+          </div>
+          <textarea id="list" inputmode="text" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+          <div class="row" style="margin-top:8px">
+            <span class="pill" id="count">0 términos</span>
+            <span class="pill" id="studied">0 estudiados</span>
+            <span class="pill" id="timerDisplay">⏱ 00:00</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Ajustes y control</h2>
+        <div class="content">
+          <label for="voiceEs">Voz (ES)</label>
+          <select id="voiceEs"></select>
+          <label for="voiceZh">Voz (ZH)</label>
+          <select id="voiceZh"></select>
+          <div class="row">
+            <div style="flex:1">
+              <label for="rate">Velocidad</label>
+              <input id="rate" type="range" min="0.7" max="1.2" step="0.05" value="1" />
+            </div>
+            <div style="flex:1">
+              <label for="pauseAfterEs">Pausa tras ES (ms)</label>
+              <input id="pauseAfterEs" type="number" value="400" min="0" step="100" />
+            </div>
+            <div style="flex:1">
+              <label for="pauseAfterZh">Pausa para repetir (ms)</label>
+              <input id="pauseAfterZh" type="number" value="1600" min="200" step="100" />
+            </div>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <button id="play" class="btn primary">▶️ Reproducir</button>
+            <button id="stop" class="btn">⏹ Detener</button>
+            <button id="prev" class="btn">⏮ Anterior</button>
+            <button id="next" class="btn">⏭ Siguiente</button>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <div style="flex:1">
+              <label for="studyMinutes">Tiempo de estudio (min)</label>
+              <input id="studyMinutes" type="number" min="1" step="1" value="25" />
+            </div>
+            <div style="display:flex; align-items:flex-end; gap:8px">
+              <button id="timerToggle" class="btn">⏱ Iniciar temporizador</button>
+              <button id="timerReset" class="btn">Reiniciar</button>
+            </div>
+          </div>
+          <div class="progress"><div class="bar" id="bar"></div></div>
+          <p class="muted" id="status">Listo.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+<script>
+(function(){
+  'use strict';
+  const NL='\n', TAB='\t';
+  let deferredPrompt=null;
+  const installBtn=document.getElementById('installBtn');
+  const installBtnTop=document.getElementById('installBtnTop');
+  window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;[installBtn,installBtnTop].forEach(b=>b&&(b.style.display='inline-flex'));});
+  async function doInstall(){if(!deferredPrompt){const el=document.getElementById('iosTips'); if(el) el.style.display='block'; return;}deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}
+  ;[installBtn,installBtnTop].forEach(b=>b&&b.addEventListener('click',doInstall));
+  if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
+  const listEl=document.getElementById('list'),countEl=document.getElementById('count'),studiedEl=document.getElementById('studied'),statusEl=document.getElementById('status'),barEl=document.getElementById('bar'),bigZhEl=document.getElementById('bigZh'),fileTxtEl=document.getElementById('fileTxt'),btnLoadTxt=document.getElementById('loadTxt'),studyMinEl=document.getElementById('studyMinutes'),timerToggleBtn=document.getElementById('timerToggle'),timerResetBtn=document.getElementById('timerReset'),timerDisplayEl=document.getElementById('timerDisplay'),rateEl=document.getElementById('rate'),pauseAfterEsEl=document.getElementById('pauseAfterEs'),pauseAfterZhEl=document.getElementById('pauseAfterZh'),voiceEsEl=document.getElementById('voiceEs'),voiceZhEl=document.getElementById('voiceZh'),btnPlay=document.getElementById('play'),btnStop=document.getElementById('stop'),btnNext=document.getElementById('next'),btnPrev=document.getElementById('prev'),btnDemo=document.getElementById('demo'),btnShuffle=document.getElementById('shuffle'),btnClear=document.getElementById('clear'),startOverlay=document.getElementById('startOverlay'),startBtn=document.getElementById('startBtn');
+  let voices=[],items=[],index=0,studied=new Set(),playing=false;let timerRunning=false,timerEndAt=0,timerId=null;let _ac=null;
+  const isHtmlLike=(s)=>/<\/?[a-z][^>]*>/i.test(s); const isNoiseLine=(s)=>/^(pantalla grande|vista previa de la lista|se actualiza automáticamente|这些|—|--+|==+)/i.test(s);
+  const synth=('speechSynthesis' in window)?window.speechSynthesis:null; const hasSpeech=()=>!!synth&&typeof synth.speak==='function';
+  function fillSelect(select,arr,label){const prev=select.value;select.innerHTML='';if(arr.length===0){const o=document.createElement('option');o.value='';o.textContent=`No hay voces ${label}`;select.appendChild(o);return;}arr.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=`${v.name} [${v.lang}]`;select.appendChild(o);});if(prev)select.value=prev; if(!select.value&&arr[0])select.value=arr[0].name;}
+  function populateVoices(){if(!hasSpeech()){[voiceEsEl,voiceZhEl].forEach(sel=>{sel.innerHTML='<option value="">Voces no disponibles</option>'; sel.disabled=true;});statusEl.textContent='Modo sin voz.';return;}voices=synth.getVoices(); const es=voices.filter(v=>/^(es|ca|gl|eu)/i.test(v.lang)); const zh=voices.filter(v=>/(zh|cmn|yue)/i.test(v.lang)); fillSelect(voiceEsEl,es,'ES'); fillSelect(voiceZhEl,zh,'ZH');}
+  if(hasSpeech()) synth.onvoiceschanged=populateVoices;
+  function ensureAudioContext(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;_ac=_ac||new AC(); if(_ac.state==='suspended'){_ac.resume().catch(()=>{});}}catch(e){}}
+  function startMobileInit(){ensureAudioContext(); if(hasSpeech()){synth.getVoices(); setTimeout(populateVoices,150);} startOverlay.style.display='none';}
+  startBtn.addEventListener('click', startMobileInit);
+  function getItemsFromTextarea(){const normalized=(listEl.value||'').replace(/\uFEFF/g,'').replace(/\r\n?/g,'\n'); const lines=normalized.split(/\n+/); const out=[]; for(const raw of lines){if(!raw) continue; let l=String(raw).trim(); if(!l||isHtmlLike(l)||isNoiseLine(l)) continue; let parts=l.split(/\t+/); if(parts.length<2){parts=l.split(/\s{2,}/);} const es=(parts[0]||'').trim(); const zh=(parts[1]||'').trim(); if(!es&&!zh) continue; out.push({es,zh});} return out;}
+  function render(){items=getItemsFromTextarea(); countEl.textContent=`${items.length} término${items.length===1?'':'s'}`; updateProgress(); showCurrentLarge(); updateStudiedPill();}
+  function updateProgress(){const p=items.length?(index/items.length)*100:0; barEl.style.width=p+'%';}
+  function updateStudiedPill(){const n=studied.size||0; studiedEl.textContent=`${n} estudiado${n===1?'':'s'}`;}
+  function formatMMSS(ms){const total=Math.max(0,Math.floor(ms/1000)); const m=Math.floor(total/60); const s=total%60; return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+  function updateTimerDisplay(){const remaining=timerRunning?(timerEndAt-Date.now()):0; timerDisplayEl.textContent=`⏱ ${formatMMSS(remaining)}`;}
+  function stopTimer(silent){timerRunning=false; if(timerId){clearInterval(timerId); timerId=null;} updateTimerDisplay(); if(!silent){timerToggleBtn.textContent='⏱ Iniciar temporizador';}}
+  function handleTimerEnd(){stopTimer(true); timerToggleBtn.textContent='⏱ Iniciar temporizador'; statusEl.textContent='⏰ Tiempo de estudio terminado.'; try{beep(2,880,140,130);}catch(e){} if(playing){playing=false; if(hasSpeech()) synth.cancel();}}
+  function startTimer(mins){const ms=Math.max(1,Math.floor(mins*60000)); timerEndAt=Date.now()+ms; timerRunning=true; timerToggleBtn.textContent='⏹ Detener temporizador'; if(timerId){clearInterval(timerId);} updateTimerDisplay(); timerId=setInterval(()=>{const remain=timerEndAt-Date.now(); if(remain<=0){handleTimerEnd(); return;} updateTimerDisplay();},250);}
+  listEl.addEventListener('input',()=>{index=0; studied.clear(); updateStudiedPill(); render();});
+  btnShuffle.addEventListener('click',()=>{const arr=getItemsFromTextarea(); for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];} listEl.value=arr.map(it=>`${it.es}${TAB}${it.zh}`).join(NL); index=0; studied.clear(); updateStudiedPill(); render();});
+  btnClear.addEventListener('click',()=>{listEl.value=''; index=0; studied.clear(); updateStudiedPill(); render();});
+  timerToggleBtn.addEventListener('click',()=>{if(!timerRunning){const mins=Math.max(0,parseFloat(studyMinEl.value)||0); startTimer(mins); statusEl.textContent=`Temporizador iniciado (${mins} min).`; }else{ stopTimer(false); statusEl.textContent='Temporizador detenido.';}});
+  timerResetBtn.addEventListener('click',()=>{stopTimer(true); timerEndAt=0; timerDisplayEl.textContent='⏱ 00:00'; statusEl.textContent='Temporizador reiniciado.';});
+  studyMinEl.addEventListener('change',()=>{if(timerRunning){const mins=Math.max(0,parseFloat(studyMinEl.value)||0); startTimer(mins);}});
+  btnLoadTxt.addEventListener('click',()=>fileTxtEl.click());
+  fileTxtEl.addEventListener('change',async(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; try{const raw=await f.text(); const tsv=toTSVFromText(raw); listEl.value=tsv; index=0; studied.clear(); updateStudiedPill(); render(); statusEl.textContent=`Importado: ${f.name}`;}catch(err){console.error(err); alert('No se pudo leer el archivo .TXT');}finally{fileTxtEl.value='';}});
+  btnDemo.addEventListener('click',()=>{const demo=[['hacer fila','排队'],['libra esterlina','英镑'],['yuan (renminbi)','人民币'],['el pueblo; la gente','人民'],['consultar; comprobar','查'],['desde; a partir de','从'],['otra vez (ya ocurrió)','又'],['jugar; pasar el rato','玩儿'],['muy; muchísimo','非常'],['vez','次'],['hotel','宾馆'],['habitación','房间'],['visitar (un lugar)','参观'],['Guerreros de Terracota','兵马俑'],['soldado','兵'],['aperitivo; comida callejera','小吃'],['postal','明信片'],['carta','信'],['allí','那儿'],['dependiente/a','营业员'],['abrir (negocio); estar abierto','营业'],['firmar (poner la firma)','签字'],['contar; número','数'],['Xi’an','西安'],['creer; pensar; sentir','觉得'],['desarrollo; desarrollar','发展'],['construir','建'],['rascacielos y grandes edificios','高楼大厦'],['paisaje nocturno','夜景'],['centro comercial','商场'],['cosas; objetos','东西'],['suéter','毛衣'],['falda','裙子'],['tan; así de','这么'],['mandarín estándar','普通话'],['común; normal','普通'],['fluido','流利'],['frase','句'],['entender','懂'],['dialecto de Shanghái','上海话']]; listEl.value=demo.map(r=>r.join(TAB)).join(NL); index=0; studied.clear(); updateStudiedPill(); render();});
+  btnPrev.addEventListener('click',()=>{if(index>0){index--; updateProgress(); sayCurrent(true);}});
+  btnNext.addEventListener('click',()=>{if(index<items.length-1){index++; updateProgress(); sayCurrent(true);}});
+  btnPlay.addEventListener('click',async()=>{if(playing) return; if(items.length===0){render(); if(items.length===0){alert('Añade al menos una línea ES\tZH.'); return;}} playing=true; index=Math.min(index,items.length-1); statusEl.textContent=hasSpeech()?'Reproduciendo…':'Simulando (sin voz)…'; for(;index<items.length && playing; index++){await sayCurrent(); updateProgress();} playing=false; statusEl.textContent='Listo.';});
+  btnStop.addEventListener('click',()=>{playing=false; if(hasSpeech()) synth.cancel(); statusEl.textContent='Detenido.';});
+  function showCurrentLarge(){const it=items[index]; bigZhEl.textContent=(it&&it.zh)?it.zh:'—';}
+  function speak(text,voiceName,rate){return new Promise((resolve)=>{if(!hasSpeech()) return setTimeout(resolve,0); const u=new SpeechSynthesisUtterance(text); const v=voices.find(v=>v.name===voiceName); if(v) u.voice=v; u.rate=rate||1; u.onend=resolve; u.onerror=resolve; synth.speak(u);});}
+  function pause(ms){return new Promise(r=>setTimeout(r,ms));}
+  function toTSVFromText(raw){const normalized=(raw||'').replace(/\uFEFF/g,'').replace(/\r\n?/g,'\n'); const lines=normalized.split(/\n+/); const out=[]; for(let line of lines){if(!line) continue; line=line.trim(); if(!line||isHtmlLike(line)||isNoiseLine(line)) continue; if(/^#\s*Español/i.test(line)||/^Español\b/i.test(line)||/^中文\b/.test(line)||/^#\s*$/.test(line)) continue; let parts=line.split(/\t+/).map(s=>s.trim()); if(parts.length>=3 && (/^#?\d+$/.test(parts[0])||parts[0]==='#')){const es=parts[1]||''; const zh=parts[2]||''; if(es||zh) out.push(`${es}\t${zh}`); continue;} if(parts.length>=2){out.push(`${parts[0]}\t${parts[1]}`); continue;} parts=line.split(/\s{2,}/).map(s=>s.trim()); if(parts.length>=2){out.push(`${parts[0]}\t${parts[1]}`); continue;} if(line){out.push(`${line}\t`);} } return out.join('\n');}
+  async function sayCurrent(jumpOnly=false){const it=items[index]; if(!it) return; showCurrentLarge(); if(jumpOnly&&hasSpeech()) synth.cancel(); const rate=parseFloat(rateEl.value)||1; const pauseAfterEs=+pauseAfterEsEl.value||0; const pauseAfterZh=+pauseAfterZhEl.value||1000; if(it.es) await speak(it.es,voiceEsEl.value,rate); await pause(pauseAfterEs); if(it.zh) await speak(it.zh,voiceZhEl.value,rate); await pause(pauseAfterZh); studied.add(index); updateStudiedPill(); updateTimerDisplay();}
+  function beep(times=2,freq=880,duration=140,gap=130){try{const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; _ac=_ac||new AC(); const start=_ac.currentTime+0.02; for(let i=0;i<times;i++){const osc=_ac.createOscillator(); const gain=_ac.createGain(); osc.type='sine'; osc.frequency.value=freq; osc.connect(gain); gain.connect(_ac.destination); const t0=start+i*((duration+gap)/1000); const t1=t0+duration/1000; gain.gain.setValueAtTime(0.0001,t0); gain.gain.exponentialRampToValueAtTime(0.25,t0+0.02); gain.gain.exponentialRampToValueAtTime(0.0001,t1); osc.start(t0); osc.stop(t1+0.01);} }catch(e){}}
+  function renderAndInit(){render(); updateTimerDisplay(); const ua=navigator.userAgent||''; const isiOS=/iPad|iPhone|iPod/.test(ua); const tips=document.getElementById('iosTips'); if(isiOS && tips) tips.style.display='block';}
+  renderAndInit();
+})();</script>
+</body>
+</html>
